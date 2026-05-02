@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "me.pxct.molehuntspeedrun.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerListMixin",
+    "ServerCommonPacketListenerImplMixin",
+    "ServerPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

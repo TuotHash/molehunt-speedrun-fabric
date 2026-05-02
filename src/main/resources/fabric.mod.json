@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "molehunt_speedrun",
+  "version": "${version}",
+  "name": "Molehunt Speedrun",
+  "description": "Hidden moles among the players, locator-bar tracker, and matching game rules.",
+  "authors": [
+    "pxct"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/molehunt_speedrun_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "me.pxct.molehuntspeedrun.MolehuntSpeedrun"
+    ]
+  },
+  "mixins": [
+    "molehunt_speedrun.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21"
+  }
+}
