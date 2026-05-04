@@ -16,7 +16,6 @@ public class MolehuntConfig {
     public int preTime = 90;
     public int borderSize = 750;
     public int spreadDistance = 500;
-    public boolean irisMode = false;
 
     public static MolehuntConfig load() {
         Path path = configPath();

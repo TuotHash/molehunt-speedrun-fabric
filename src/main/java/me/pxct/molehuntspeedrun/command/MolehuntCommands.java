@@ -13,7 +13,6 @@ public final class MolehuntCommands {
                     .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                     .then(Commands.literal("start").executes(StartMolehuntCommand::execute))
                     .then(Commands.literal("reset").executes(ResetMolehuntCommand::execute))
-                    .then(Commands.literal("starttimer").executes(StartTimerCommand::execute))
                     .then(Commands.literal("spreadplayers").executes(SpreadPlayersCommand::execute))
                     .then(Commands.literal("portal").executes(PortalCommand::execute)));
         });

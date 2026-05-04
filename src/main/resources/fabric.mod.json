@@ -3,7 +3,7 @@
   "id": "molehunt_speedrun",
   "version": "${version}",
   "name": "Molehunt Speedrun",
-  "description": "Hidden moles among the players, locator-bar tracker, and matching game rules.",
+  "description": "Hidden moles among the players, with matching game rules.",
   "authors": [
     "pxct"
   ],

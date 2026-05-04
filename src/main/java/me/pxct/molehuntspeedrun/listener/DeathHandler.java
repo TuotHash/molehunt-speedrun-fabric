@@ -4,6 +4,7 @@ import me.pxct.molehuntspeedrun.MolehuntSpeedrun;
 import me.pxct.molehuntspeedrun.util.Names;
 import me.pxct.molehuntspeedrun.util.TabList;
 import me.pxct.molehuntspeedrun.util.Titles;
+import me.pxct.molehuntspeedrun.util.WaypointGate;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -60,9 +61,10 @@ public final class DeathHandler {
             Names.refresh(player);
 
             MinecraftServer server = level.getServer();
-            if (wasMole && mod.tracker().isActive()) {
+            if (wasMole && mod.state().isActive()) {
                 TabList.clearFor(player, server);
             }
+            if (mod.state().isActive()) WaypointGate.refreshPlayer(player);
             Component msg = Component.literal("[Mole Chat]: ").withStyle(ChatFormatting.RED)
                     .append(Component.literal(player.getGameProfile().name() + " has died!").withStyle(ChatFormatting.WHITE));
             for (ServerPlayer other : server.getPlayerList().getPlayers()) {

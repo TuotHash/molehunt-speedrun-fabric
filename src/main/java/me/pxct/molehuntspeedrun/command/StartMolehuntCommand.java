@@ -5,10 +5,12 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.pxct.molehuntspeedrun.MolehuntConfig;
 import me.pxct.molehuntspeedrun.MolehuntSpeedrun;
 import me.pxct.molehuntspeedrun.GameState;
+import me.pxct.molehuntspeedrun.TimerTask;
 import me.pxct.molehuntspeedrun.util.Names;
 import me.pxct.molehuntspeedrun.util.Spread;
 import me.pxct.molehuntspeedrun.util.TabList;
 import me.pxct.molehuntspeedrun.util.Titles;
+import me.pxct.molehuntspeedrun.util.WaypointGate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -102,7 +104,9 @@ public final class StartMolehuntCommand {
                                 if (state.isMole(p.getUUID())) p.sendSystemMessage(msg);
                             }
                         }
-                        mod.tracker().start();
+                        mod.state().start();
+                        if (mod.timerTask() == null) mod.setTimerTask(new TimerTask(cfg.preTime * 60));
+                        WaypointGate.refreshAll(server);
                         TabList.clearForNonMoles(server);
                     });
                 });

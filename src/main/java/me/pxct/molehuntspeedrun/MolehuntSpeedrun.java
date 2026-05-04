@@ -19,7 +19,6 @@ public class MolehuntSpeedrun implements ModInitializer {
 
     private MolehuntConfig config;
     private GameState state;
-    private TrackerManager trackerManager;
     private TickScheduler scheduler;
     private TimerTask timerTask;
     private MinecraftServer server;
@@ -28,7 +27,6 @@ public class MolehuntSpeedrun implements ModInitializer {
 
     public MolehuntConfig config() { return config; }
     public GameState state() { return state; }
-    public TrackerManager tracker() { return trackerManager; }
     public TickScheduler scheduler() { return scheduler; }
     public MinecraftServer server() { return server; }
 
@@ -41,18 +39,16 @@ public class MolehuntSpeedrun implements ModInitializer {
         config = MolehuntConfig.load();
         state = new GameState();
         scheduler = new TickScheduler();
-        trackerManager = new TrackerManager();
 
         ServerLifecycleEvents.SERVER_STARTED.register(s -> this.server = s);
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
-            trackerManager.stop();
+            state.stop();
             scheduler.clear();
             timerTask = null;
         });
 
         ServerTickEvents.END_SERVER_TICK.register(s -> {
             scheduler.tick();
-            trackerManager.tick(s);
             PortalScheduler.tick(s);
             if (timerTask != null) {
                 timerTask.tick(s);

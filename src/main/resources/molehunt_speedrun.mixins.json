@@ -5,7 +5,8 @@
   "mixins": [
     "PlayerListMixin",
     "ServerCommonPacketListenerImplMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "ServerWaypointManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

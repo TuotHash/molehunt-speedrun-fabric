@@ -21,7 +21,7 @@ public abstract class ServerCommonPacketListenerImplMixin {
         if (!((Object) this instanceof ServerGamePacketListenerImpl listener)) return;
 
         MolehuntSpeedrun mod = MolehuntSpeedrun.get();
-        if (mod == null || !mod.tracker().isActive()) return;
+        if (mod == null || !mod.state().isActive()) return;
 
         ServerPlayer recipient = listener.player;
         if (recipient == null) return;

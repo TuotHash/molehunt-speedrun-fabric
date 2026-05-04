@@ -5,6 +5,7 @@ import com.mojang.brigadier.context.CommandContext;
 import me.pxct.molehuntspeedrun.MolehuntSpeedrun;
 import me.pxct.molehuntspeedrun.util.Names;
 import me.pxct.molehuntspeedrun.util.TabList;
+import me.pxct.molehuntspeedrun.util.WaypointGate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -19,7 +20,10 @@ public final class ResetMolehuntCommand {
         MolehuntSpeedrun mod = MolehuntSpeedrun.get();
 
         mod.state().clearMoles();
-        mod.tracker().stop();
+        mod.state().stop();
+        mod.scheduler().clear();
+        mod.setTimerTask(null);
+        WaypointGate.refreshAll(server);
 
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Names.refresh(p);
